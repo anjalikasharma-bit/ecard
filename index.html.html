@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Royal Wedding Invitation | Rishabh &amp; Khushi</title>
+
+  <!-- Google Fonts: Cinzel, Playfair Display, Great Vibes, and Noto Serif Devanagari -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Great+Vibes&family=Noto+Serif+Devanagari:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & ROYAL PALETTE
+       ========================================================================== */
+    :root {
+      --bg-outer: #030e29;
+      --bg-royal-deep: #071b49;
+      --bg-royal-mid: #0a1f55;
+      --bg-royal-light: #102b70;
+      --gold-primary: #d4af37;
+      --gold-champagne: #f5d78e;
+      --gold-antique: #aa8220;
+      --gold-bright: #fff0b8;
+      --gold-shadow: rgba(0, 0, 0, 0.72);
+      --border-gold: rgba(212, 175, 55, 0.65);
+      --border-gold-soft: rgba(245, 215, 142, 0.28);
+
+      --font-display: 'Cinzel', serif;
+      --font-serif: 'Playfair Display', serif;
+      --font-script: 'Great Vibes', cursive;
+      --font-hindi: 'Noto Serif Devanagari', serif;
+    }
+
+    /* ==========================================================================
+       2. RESET & BASE LAYOUT
+       ========================================================================== */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-outer);
+      color: var(--gold-primary);
+      overflow-x: hidden;
+    }
+
+    body {
+      min-height: 100vh;
+      width: 100%;
+      overflow-x: hidden;
+      font-family: var(--font-serif);
+      background:
+        radial-gradient(circle at 50% 15%, rgba(16, 43, 112, 0.45) 0%, transparent 65%),
+        radial-gradient(circle at 50% 85%, rgba(10, 31, 85, 0.5) 0%, transparent 65%),
+        linear-gradient(180deg, #030c24 0%, #051438 50%, #030c24 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Ambient floating gold dust canvas behind/around cards */
+    #gold-dust-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 20;
+    }
+
+    /* Main portrait e-Card wrapper */
+    .invitation-wrapper {
+      width: 100%;
+      max-width: 620px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    @media (min-width: 660px) {
+      .invitation-wrapper {
+        padding: 24px 16px;
+        gap: 28px;
+      }
+    }
+
+    /* ==========================================================================
+       3. ROYAL VELVET CARD SLIDE CONTAINER
+       ========================================================================== */
+    .card-slide {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      padding: 20px 14px;
+      overflow: hidden;
+
+      /* Deep Royal Blue Velvet Surface */
+      background-color: var(--bg-royal-deep);
+      background-image:
+        radial-gradient(ellipse at 50% 22%, rgba(22, 58, 145, 0.42) 0%, rgba(10, 31, 85, 0.25) 48%, rgba(4, 15, 44, 0.92) 100%),
+        repeating-linear-gradient(
+          45deg,
+          rgba(255, 255, 255, 0.012) 0px,
+          rgba(255, 255, 255, 0.012) 1px,
+          transparent 1px,
+          transparent 4px
+        ),
+        repeating-linear-gradient(
+          -45deg,
+          rgba(0, 0, 0, 0.08) 0px,
+          rgba(0, 0, 0, 0.08) 1px,
+          transparent 1px,
+          transparent 4px
+        );
+      box-shadow:
+        0 25px 70px rgba(0, 0, 0, 0.85),
+        inset 0 0 90px rgba(3, 11, 34, 0.9);
+    }
+
+    @media (min-width: 660px) {
+      .card-slide {
+        min-height: calc(100vh - 48px);
+        border-radius: 18px;
+        padding: 26px 24px;
+        border: 1px solid rgba(212, 175, 55, 0.35);
+      }
+    }
+
+    /* Subtle Mandala Watermark rotating slowly in background */
+    .mandala-watermark {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 540px;
+      height: 540px;
+      max-width: 135vw;
+      max-height: 135vw;
+      transform: translate(-50%, -50%);
+      opacity: 0.065;
+      pointer-events: none;
+      z-index: 1;
+      animation: slowMandalaSpin 95s linear infinite;
+    }
+
+    @keyframes slowMandalaSpin {
+      from {
+        transform: translate(-50%, -50%) rotate(0deg);
+      }
+      to {
+        transform: translate(-50%, -50%) rotate(360deg);
+      }
+    }
+
+    /* ==========================================================================
+       4. ORNATE DOUBLE GOLDEN FOIL FRAME & CORNER PAISLEYS
+       ========================================================================== */
+    .outer-gold-frame {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 2px solid var(--gold-primary);
+      border-radius: 14px;
+      padding: 6px;
+      box-shadow:
+        0 0 22px rgba(212, 175, 55, 0.16),
+        inset 0 0 18px rgba(212, 175, 55, 0.12);
+    }
+
+    .inner-gold-frame {
+      position: relative;
+      width: 100%;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid rgba(245, 215, 142, 0.55);
+      border-radius: 10px;
+      padding: 28px 18px 22px;
+      background: radial-gradient(circle at 50% 45%, rgba(16, 43, 112, 0.18) 0%, transparent 75%);
+    }
+
+    @media (min-width: 480px) {
+      .inner-gold-frame {
+        padding: 34px 30px 26px;
+      }
+    }
+
+    /* Four Corner Royal Floral Ornaments */
+    .corner-ornament {
+      position: absolute;
+      width: 64px;
+      height: 64px;
+      pointer-events: none;
+      z-index: 6;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.65));
+    }
+
+    @media (min-width: 480px) {
+      .corner-ornament {
+        width: 78px;
+        height: 78px;
+      }
+    }
+
+    .corner-tl {
+      top: 4px;
+      left: 4px;
+    }
+
+    .corner-tr {
+      top: 4px;
+      right: 4px;
+      transform: scaleX(-1);
+    }
+
+    .corner-bl {
+      bottom: 4px;
+      left: 4px;
+      transform: scaleY(-1);
+    }
+
+    .corner-br {
+      bottom: 4px;
+      right: 4px;
+      transform: scale(-1, -1);
+    }
+
+    /* ==========================================================================
+       5. METALLIC GOLD FOIL TYPOGRAPHY & SHIMMER
+       ========================================================================== */
+    .gold-foil-text {
+      background: linear-gradient(
+        115deg,
+        #b88924 0%,
+        #e5c158 22%,
+        #fff1be 45%,
+        #d4af37 65%,
+        #f7dc94 85%,
+        #b58620 100%
+      );
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: var(--gold-champagne);
+      animation: goldShimmer 7.5s ease-in-out infinite;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.68));
+    }
+
+    @keyframes goldShimmer {
+      0%, 100% {
+        background-position: 0% 50%;
+      }
+      50% {
+        background-position: 100% 50%;
+      }
+    }
+
+    /* Sanskrit / Hindi Sacred Invocation */
+    .ganesha-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .ganesha-svg {
+      width: 76px;
+      height: 82px;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.75));
+      margin-bottom: 6px;
+    }
+
+    @media (min-width: 480px) {
+      .ganesha-svg {
+        width: 86px;
+        height: 92px;
+      }
+    }
+
+    .mantra-title {
+      font-family: var(--font-hindi);
+      font-size: clamp(1.05rem, 3.6vw, 1.25rem);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--gold-champagne);
+      text-shadow: 0 2px 6px var(--gold-shadow);
+      margin-bottom: 6px;
+    }
+
+    .mantra-shloka {
+      font-family: var(--font-hindi);
+      font-size: clamp(0.92rem, 3.1vw, 1.06rem);
+      font-weight: 500;
+      line-height: 1.65;
+      color: var(--gold-champagne);
+      text-shadow: 0 2px 5px var(--gold-shadow);
+      max-width: 440px;
+      margin: 0 auto;
+    }
+
+    /* Ornamental Divider */
+    .floral-divider {
+      width: 100%;
+      max-width: 340px;
+      height: 24px;
+      margin: 10px auto;
+      display: block;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.6));
+    }
+
+    /* Blessings & Hosts Typography */
+    .invitation-body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      margin: 4px 0;
+    }
+
+    .intro-italic {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(0.95rem, 3vw, 1.08rem);
+      color: var(--gold-champagne);
+      letter-spacing: 0.02em;
+      text-shadow: 0 2px 4px var(--gold-shadow);
+    }
+
+    .grandparents-names {
+      font-family: var(--font-display);
+      font-size: clamp(0.92rem, 2.9vw, 1.06rem);
+      font-weight: 600;
+      line-height: 1.48;
+      letter-spacing: 0.03em;
+      color: var(--gold-primary);
+      text-shadow: 0 2px 5px var(--gold-shadow);
+    }
+
+    .hosts-names {
+      font-family: var(--font-display);
+      font-size: clamp(1.02rem, 3.3vw, 1.2rem);
+      font-weight: 700;
+      line-height: 1.45;
+      letter-spacing: 0.04em;
+      color: var(--gold-champagne);
+      text-shadow: 0 2px 6px var(--gold-shadow);
+      margin-top: 2px;
+    }
+
+    .invite-line {
+      font-family: var(--font-serif);
+      font-size: clamp(0.95rem, 3vw, 1.08rem);
+      line-height: 1.55;
+      color: var(--gold-champagne);
+      max-width: 440px;
+      text-shadow: 0 2px 4px var(--gold-shadow);
+    }
+
+    /* ==========================================================================
+       6. ROYAL PALACE ARCH CENTERPIECE FOR BRIDE & GROOM
+       ========================================================================== */
+    .royal-arch-container {
+      position: relative;
+      width: 100%;
+      max-width: 430px;
+      margin: 10px auto 6px;
+      padding: 26px 18px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .royal-arch-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.65));
+    }
+
+    .couple-names-box {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 10px;
+    }
+
+    .couple-name {
+      font-family: var(--font-script);
+      font-size: clamp(3.3rem, 12.5vw, 4.65rem);
+      font-weight: 400;
+      line-height: 1.06;
+      letter-spacing: 0.02em;
+      padding: 2px 12px;
+    }
+
+    .with-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin: 2px 0 4px;
+      font-family: var(--font-display);
+      font-size: clamp(0.95rem, 3vw, 1.12rem);
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-champagne);
+      text-shadow: 0 2px 5px var(--gold-shadow);
+    }
+
+    .with-badge::before,
+    .with-badge::after {
+      content: '';
+      display: block;
+      width: 34px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-champagne), transparent);
+    }
+
+    .bride-parents {
+      font-family: var(--font-serif);
+      font-size: clamp(0.9rem, 2.8vw, 1.03rem);
+      font-weight: 500;
+      color: var(--gold-champagne);
+      margin-top: 6px;
+      letter-spacing: 0.015em;
+      text-shadow: 0 2px 4px var(--gold-shadow);
+    }
+
+    /* Scroll-Down Indicator on Slide 1 */
+    .scroll-indicator {
+      margin-top: 12px;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+      color: var(--gold-champagne);
+      cursor: pointer;
+      padding: 6px 14px;
+      border-radius: 999px;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    .scroll-indicator:hover {
+      transform: translateY(3px);
+    }
+
+    .scroll-indicator-text {
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      opacity: 0.9;
+    }
+
+    .scroll-chevron {
+      width: 22px;
+      height: 22px;
+      animation: gentleBounce 2.2s infinite ease-in-out;
+    }
+
+    @keyframes gentleBounce {
+      0%, 100% {
+        transform: translateY(0);
+        opacity: 0.75;
+      }
+      50% {
+        transform: translateY(5px);
+        opacity: 1;
+      }
+    }
+
+    /* ==========================================================================
+       7. SLIDE 2: ROYAL WEDDING EVENTS & RECEPTION STYLING
+       ========================================================================== */
+    .slide2-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .palace-crown-svg {
+      width: 190px;
+      height: 46px;
+      margin-bottom: 6px;
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.7));
+    }
+
+    .events-section-label {
+      font-family: var(--font-display);
+      font-size: clamp(1.05rem, 3.4vw, 1.25rem);
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .events-container {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      my: auto;
+      padding: 6px 0;
+    }
+
+    /* Ornamental Event Panel */
+    .event-panel {
+      position: relative;
+      width: 100%;
+      max-width: 470px;
+      padding: 24px 18px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(212, 175, 55, 0.65);
+      background:
+        linear-gradient(180deg, rgba(16, 43, 112, 0.36) 0%, rgba(7, 27, 73, 0.68) 100%);
+      box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.48),
+        inset 0 0 24px rgba(212, 175, 55, 0.12);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    @media (min-width: 480px) {
+      .event-panel {
+        padding: 28px 26px;
+        gap: 12px;
+      }
+    }
+
+    /* Inner hairline border inside event panel */
+    .event-panel::before {
+      content: '';
+      position: absolute;
+      inset: 5px;
+      border: 1px solid rgba(245, 215, 142, 0.28);
+      border-radius: 10px;
+      pointer-events: none;
+    }
+
+    .event-date {
+      font-family: var(--font-display);
+      font-size: clamp(1.02rem, 3.4vw, 1.22rem);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--gold-champagne);
+      text-shadow: 0 2px 5px var(--gold-shadow);
+    }
+
+    .event-title-row {
+      font-family: var(--font-serif);
+      font-size: clamp(1.22rem, 4.1vw, 1.48rem);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      line-height: 1.4;
+      padding: 4px 6px;
+    }
+
+    .event-venue-label {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(0.95rem, 3vw, 1.08rem);
+      color: var(--gold-champagne);
+      opacity: 0.95;
+      text-shadow: 0 2px 4px var(--gold-shadow);
+    }
+
+    .event-venue-address {
+      font-family: var(--font-display);
+      font-size: clamp(0.98rem, 3.2vw, 1.15rem);
+      font-weight: 600;
+      line-height: 1.45;
+      letter-spacing: 0.03em;
+      color: var(--gold-primary);
+      text-shadow: 0 2px 5px var(--gold-shadow);
+    }
+
+    /* Slide 2 Bottom Royal Emblem */
+    .slide2-footer {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 8px;
+    }
+
+    .monogram-medallion {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold-primary);
+      background: radial-gradient(circle, rgba(16, 43, 112, 0.65) 0%, rgba(7, 27, 73, 0.9) 100%);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6), inset 0 0 12px rgba(212, 175, 55, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-script);
+      font-size: 1.65rem;
+      color: var(--gold-champagne);
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.7);
+    }
+
+    /* ==========================================================================
+       8. SCROLL-REVEAL ENTRANCE ANIMATIONS
+       ========================================================================== */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <!-- Ambient Floating Gold Foil Dust Canvas -->
+  <canvas id="gold-dust-canvas" aria-hidden="true"></canvas>
+
+  <!-- Hidden Reusable SVG Definitions for Metallic Gold Gradients & Motifs -->
+  <svg width="0" height="0" style="position: absolute; pointer-events: none;" aria-hidden="true">
+    <defs>
+      <!-- Rich Metallic Gold Linear Gradient -->
+      <linearGradient id="royalGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#AA8220" />
+        <stop offset="28%" stop-color="#F5D78E" />
+        <stop offset="52%" stop-color="#FFF2C2" />
+        <stop offset="76%" stop-color="#D4AF37" />
+        <stop offset="100%" stop-color="#9E7618" />
+      </linearGradient>
+
+      <!-- Soft Champagne Radial Gradient -->
+      <radialGradient id="champagneGlow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#FFF3C4" />
+        <stop offset="60%" stop-color="#D4AF37" />
+        <stop offset="100%" stop-color="#9A7218" />
+      </radialGradient>
+
+      <!-- Reusable Traditional Indian Corner Floral & Paisley Symbol -->
+      <symbol id="cornerPaisleyMotif" viewBox="0 0 100 100">
+        <!-- Outer Corner L-Filigree -->
+        <path
+          d="M 6 92 L 6 18 Q 6 6 18 6 L 92 6"
+          fill="none"
+          stroke="url(#royalGoldGrad)"
+          stroke-width="2.2"
+          stroke-linecap="round"
+        />
+        <path
+          d="M 13 82 L 13 22 Q 13 13 22 13 L 82 13"
+          fill="none"
+          stroke="url(#royalGoldGrad)"
+          stroke-width="1.1"
+          stroke-dasharray="3 2"
+        />
+        <!-- Central Corner Paisley (Kairi) -->
+        <path
+          d="M 20 20 C 38 16, 56 26, 54 42 C 52 54, 38 56, 32 48 C 27 41, 33 33, 40 35 C 44 36, 43 42, 39 42"
+          fill="none"
+          stroke="url(#royalGoldGrad)"
+          stroke-width="2"
+          stroke-linecap="round"
+        />
+        <!-- Lotus Petal Flourishes -->
+        <path
+          d="M 18 20 C 16 38, 26 56, 42 54"
+          fill="none"
+          stroke="url(#royalGoldGrad)"
+          stroke-width="1.6"
+          stroke-linecap="round"
+        />
+        <path
+          d="M 54 14 C 64 14, 70 20, 76 14"
+          fill="none"
+          stroke="url(#royalGoldGrad)"
+          stroke-width="1.5"
+          stroke-linecap="round"
+        />
+        <path
+          d="M 14 54 C 14 64, 20 70, 14 76"
+          fill="none"
+          stroke="url(#royalGoldGrad)"
+          stroke-width="1.5"
+          stroke-linecap="round"
+        />
+        <!-- Decorative Gold Beads -->
+        <circle cx="19" cy="19" r="3.2" fill="url(#champagneGlow)" />
+        <circle cx="62" cy="24" r="2" fill="url(#royalGoldGrad)" />
+        <circle cx="24" cy="62" r="2" fill="url(#royalGoldGrad)" />
+        <circle cx="88" cy="10" r="2" fill="url(#royalGoldGrad)" />
+        <circle cx="10" cy="88" r="2" fill="url(#royalGoldGrad)" />
+      </symbol>
+
+      <!-- Reusable Traditional Indian Floral Divider Symbol -->
+      <symbol id="goldenFloralDivider" viewBox="0 0 360 28">
+        <!-- Left & Right Tapering Lines -->
+        <line x1="12" y1="14" x2="132" y2="14" stroke="url(#royalGoldGrad)" stroke-width="1.2" />
+        <line x1="228" y1="14" x2="348" y2="14" stroke="url(#royalGoldGrad)" stroke-width="1.2" />
+        <!-- End Beads -->
+        <circle cx="12" cy="14" r="2.2" fill="url(#royalGoldGrad)" />
+        <circle cx="348" cy="14" r="2.2" fill="url(#royalGoldGrad)" />
+        <!-- Left Scrollwork -->
+        <path
+          d="M 132 14 C 142 6, 152 6, 160 14 C 152 22, 142 22, 132 14 Z"
+          fill="none"
+          stroke="url(#royalGoldGrad)"
+          stroke-width="1.3"
+        />
+        <!-- Right Scrollwork -->
+        <path
+          d="M 228 14 C 218 6, 208 6, 200 14 C 208 22, 218 22, 228 14 Z"
+          fill="none"
+          stroke="url(#royalGoldGrad)"
+          stroke-width="1.3"
+        />
+        <!-- Central Lotus Medallion -->
+        <path
+          d="M 180 3 C 185 9, 185 19, 180 25 C 175 19, 175 9, 180 3 Z"
+          fill="url(#champagneGlow)"
+        />
+        <path
+          d="M 166 14 C 172 9, 188 9, 194 14 C 188 19, 172 19, 166 14 Z"
+          fill="none"
+          stroke="url(#royalGoldGrad)"
+          stroke-width="1.4"
+        />
+        <circle cx="180" cy="14" r="2.8" fill="#071B49" stroke="url(#champagneGlow)" stroke-width="1.2" />
+      </symbol>
+
+      <!-- Reusable Subtle Mandala Watermark Symbol -->
+      <symbol id="mandalaWatermarkSymbol" viewBox="0 0 400 400">
+        <g transform="translate(200,200)" fill="none" stroke="url(#royalGoldGrad)" stroke-width="1.2">
+          <circle r="185" stroke-dasharray="4 4" />
+          <circle r="170" />
+          <circle r="135" />
+          <circle r="95" />
+          <circle r="55" />
+          <circle r="22" />
+          <!-- 16-Petal Lotus Ring -->
+          <g id="mandalaPetals">
+            <path d="M 0 -170 Q 18 -135 0 -95 Q -18 -135 0 -170 Z" />
+            <path d="M 0 -170 Q 18 -135 0 -95 Q -18 -135 0 -170 Z" transform="rotate(22.5)" />
+            <path d="M 0 -170 Q 18 -135 0 -95 Q -18 -135 0 -170 Z" transform="rotate(45)" />
+            <path d="M 0 -170 Q 18 -135 0 -95 Q -18 -135 0 -170 Z" transform="rotate(67.5)" />
+            <path d="M 0 -170 Q 18 -135 0 -95 Q -18 -135 0 -170 Z" transform="rotate(90)" />
+            <path d="M 0 -170 Q 18 -135 0 -95 Q -18 -135 0 -170 Z" transform="rotate(112.5)" />
+            <path d="M 0 -170 Q 18 -135 0 -95 Q -18 -135 0 -170 Z" transform="rotate(135)" />
+            <path d="M 0 -170 Q 18 -135 0 -95 Q -18 -135 0 -170 Z" transform="rotate(157.5)" />
+            <path d="M 0 -170 Q 18 -135 0 -95 Q -18 -135 0 -170 Z" transform="rotate(180)" />
+            <path d="M 0 -170 Q 18 -135 0 -95 Q -18 -135 0 -170 Z" transform="rotate(202.5)" />
+            <path d="M 0 -170 Q 18 -135 0 -95 Q -18 -135 0 -170 Z" transform="rotate(225)" />
+            <path d="M 0 -170 Q 18 -135 0 -95 Q -18 -135 0 -170 Z" transform="rotate(247.5)" />
+            <path d="M 0 -170 Q 18 -135 0 -95 Q -18 -135 0 -170 Z" transform="rotate(270)" />
+            <path d="M 0 -170 Q 18 -135 0 -95 Q -18 -135 0 -170 Z" transform="rotate(292.5)" />
+            <path d="M 0 -170 Q 18 -135 0 -95 Q -18 -135 0 -170 Z" transform="rotate(315)" />
+            <path d="M 0 -170 Q 18 -135 0 -95 Q -18 -135 0 -170 Z" transform="rotate(337.5)" />
+          </g>
+          <!-- Inner 8-Petal Lotus -->
+          <g>
+            <path d="M 0 -95 Q 15 -72 0 -55 Q -15 -72 0 -95 Z" />
+            <path d="M 0 -95 Q 15 -72 0 -55 Q -15 -72 0 -95 Z" transform="rotate(45)" />
+            <path d="M 0 -95 Q 15 -72 0 -55 Q -15 -72 0 -95 Z" transform="rotate(90)" />
+            <path d="M 0 -95 Q 15 -72 0 -55 Q -15 -72 0 -95 Z" transform="rotate(135)" />
+            <path d="M 0 -95 Q 15 -72 0 -55 Q -15 -72 0 -95 Z" transform="rotate(180)" />
+            <path d="M 0 -95 Q 15 -72 0 -55 Q -15 -72 0 -95 Z" transform="rotate(225)" />
+            <path d="M 0 -95 Q 15 -72 0 -55 Q -15 -72 0 -95 Z" transform="rotate(270)" />
+            <path d="M 0 -95 Q 15 -72 0 -55 Q -15 -72 0 -95 Z" transform="rotate(315)" />
+          </g>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <main class="invitation-wrapper">
+    <!-- ========================================================================
+         SLIDE 1: MAIN WEDDING INVITATION COVER
+         ======================================================================== -->
+    <section id="slide-1" class="card-slide" aria-label="Wedding Invitation Cover">
+      <!-- Subtle Background Mandala Watermark -->
+      <svg class="mandala-watermark" aria-hidden="true">
+        <use href="#mandalaWatermarkSymbol" />
+      </svg>
+
+      <div class="outer-gold-frame">
+        <div class="inner-gold-frame">
+          <!-- Four Royal Corner Paisley Ornaments -->
+          <svg class="corner-ornament corner-tl" aria-hidden="true"><use href="#cornerPaisleyMotif" /></svg>
+          <svg class="corner-ornament corner-tr" aria-hidden="true"><use href="#cornerPaisleyMotif" /></svg>
+          <svg class="corner-ornament corner-bl" aria-hidden="true"><use href="#cornerPaisleyMotif" /></svg>
+          <svg class="corner-ornament corner-br" aria-hidden="true"><use href="#cornerPaisleyMotif" /></svg>
+
+          <!-- Top Sacred Ganesha Motif & Sanskrit/Hindi Mantra -->
+          <header class="ganesha-wrapper reveal-item">
+            <!-- Ornate Golden Lord Ganesha Illustration -->
+            <svg class="ganesha-svg" viewBox="0 0 120 130" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lord Ganesha Motif">
+              <!-- Halo / Prabhamandala Aura -->
+              <circle cx="60" cy="54" r="38" stroke="url(#royalGoldGrad)" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.7" />
+              <circle cx="60" cy="54" r="32" stroke="url(#royalGoldGrad)" stroke-width="0.9" opacity="0.45" />
+
+              <!-- Royal Three-Tiered Mukut (Crown) -->
+              <path d="M 46 29 L 60 11 L 74 29 Z" fill="url(#royalGoldGrad)" />
+              <path d="M 43 33 Q 60 27 77 33 L 74 29 Q 60 24 46 29 Z" fill="url(#champagneGlow)" />
+              <circle cx="60" cy="8" r="2.6" fill="url(#champagneGlow)" />
+              <circle cx="60" cy="22" r="2.2" fill="#071B49" />
+
+              <!-- Forehead & Tilak -->
+              <path
+                d="M 43 35 C 43 26, 77 26, 77 35 C 79 44, 75 54, 68 58"
+                stroke="url(#royalGoldGrad)"
+                stroke-width="2.4"
+                stroke-linecap="round"
+              />
+              <path
+                d="M 43 35 C 41 44, 45 54, 52 58"
+                stroke="url(#royalGoldGrad)"
+                stroke-width="2.4"
+                stroke-linecap="round"
+              />
+              <!-- Sacred Tilak -->
+              <path d="M 57 33 L 57 40 Q 60 42 63 40 L 63 33" stroke="url(#champagneGlow)" stroke-width="1.6" stroke-linecap="round" />
+              <circle cx="60" cy="37" r="1.4" fill="url(#champagneGlow)" />
+
+              <!-- Left & Right Ornate Ears -->
+              <path
+                d="M 43 36 C 28 33, 24 49, 34 59 C 40 64, 46 60, 48 54"
+                stroke="url(#royalGoldGrad)"
+                stroke-width="2.2"
+                fill="rgba(212,175,55,0.08)"
+                stroke-linecap="round"
+              />
+              <path
+                d="M 77 36 C 92 33, 96 49, 86 59 C 80 64, 74 60, 72 54"
+                stroke="url(#royalGoldGrad)"
+                stroke-width="2.2"
+                fill="rgba(212,175,55,0.08)"
+                stroke-linecap="round"
+              />
+
+              <!-- Expressive Eyes -->
+              <path d="M 48 45 Q 52 42 55 45" stroke="url(#champagneGlow)" stroke-width="1.8" stroke-linecap="round" />
+              <path d="M 65 45 Q 68 42 72 45" stroke="url(#champagneGlow)" stroke-width="1.8" stroke-linecap="round" />
+
+              <!-- Tusks (Left Full, Right Ekadanta) -->
+              <path d="M 51 54 Q 45 60 47 64" stroke="url(#champagneGlow)" stroke-width="2" stroke-linecap="round" />
+              <path d="M 69 54 Q 73 57 72 60" stroke="url(#champagneGlow)" stroke-width="2" stroke-linecap="round" />
+
+              <!-- Graceful Curved Trunk (Vamamukhi) -->
+              <path
+                d="M 56 49 C 56 62, 54 74, 44 77 C 37 79, 34 73, 39 69 C 42 67, 45 70, 43 73"
+                stroke="url(#royalGoldGrad)"
+                stroke-width="3.2"
+                stroke-linecap="round"
+                fill="none"
+              />
+              <path
+                d="M 64 49 C 65 65, 61 81, 47 84 C 36 86, 30 78, 35 70"
+                stroke="url(#champagneGlow)"
+                stroke-width="2.4"
+                stroke-linecap="round"
+                fill="none"
+              />
+
+              <!-- Royal Shoulders & Sacred Necklace (Mala) -->
+              <path
+                d="M 32 92 C 36 78, 46 75, 52 75"
+                stroke="url(#royalGoldGrad)"
+                stroke-width="2.2"
+                stroke-linecap="round"
+              />
+              <path
+                d="M 88 92 C 84 78, 74 75, 68 75"
+                stroke="url(#royalGoldGrad)"
+                stroke-width="2.2"
+                stroke-linecap="round"
+              />
+              <path
+                d="M 43 82 Q 60 98 77 82"
+                stroke="url(#champagneGlow)"
+                stroke-width="1.8"
+                stroke-dasharray="2.5 2.5"
+                fill="none"
+              />
+
+              <!-- Lotus Pedestal Base -->
+              <path
+                d="M 34 106 Q 60 116 86 106 Q 73 100 60 103 Q 47 100 34 106 Z"
+                fill="url(#royalGoldGrad)"
+              />
+              <path
+                d="M 26 112 Q 60 123 94 112"
+                stroke="url(#champagneGlow)"
+                stroke-width="1.6"
+                stroke-linecap="round"
+              />
+            </svg>
+
+            <p class="mantra-title">॥ श्री गणेशाय नमः ॥</p>
+            <p class="mantra-shloka">
+              विघ्न हरण मंगल करण श्री गणपति महाराज।<br />
+              प्रथम निमंत्रण आपको पूर्ण कीज्यो काज॥
+            </p>
+          </header>
+
+          <!-- Golden Floral Separator -->
+          <svg class="floral-divider reveal-item" aria-hidden="true">
+            <use href="#goldenFloralDivider" />
+          </svg>
+
+          <!-- Family Blessings & Invitation Hosts -->
+          <div class="invitation-body reveal-item">
+            <p class="intro-italic">With the heavenly blessings of</p>
+            <p class="grandparents-names">
+              Late Smt. Ram Kumari Sharma &amp; Late Sh. Ram Parshad Sharma
+            </p>
+            <p class="hosts-names">
+              Mrs. Monika Sharma &amp; Mr. Manu Sharma
+            </p>
+            <p class="invite-line">
+              would deem it an honour to have your distinguished presence on the wedding of their son
+            </p>
+          </div>
+
+          <!-- Royal Palace Arch Centerpiece with Bride & Groom Calligraphy -->
+          <div class="royal-arch-container reveal-item">
+            <!-- Ornate Mughal / Rajputana Palace Arch SVG -->
+            <svg class="royal-arch-svg" viewBox="0 0 420 270" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <!-- Outer Scalloped Royal Arch -->
+              <path
+                d="M 14 262 L 14 96
+                   C 14 68, 38 56, 62 52
+                   C 86 48, 108 32, 134 26
+                   C 162 20, 188 16, 210 6
+                   C 232 16, 258 20, 286 26
+                   C 312 32, 334 48, 358 52
+                   C 382 56, 406 68, 406 96
+                   L 406 262 Z"
+                fill="rgba(16, 43, 112, 0.28)"
+                stroke="url(#royalGoldGrad)"
+                stroke-width="2"
+              />
+              <!-- Inner Delicate Arch Line -->
+              <path
+                d="M 22 254 L 22 100
+                   C 22 76, 44 64, 68 60
+                   C 92 56, 114 40, 138 34
+                   C 164 28, 190 24, 210 15
+                   C 230 24, 256 28, 282 34
+                   C 306 40, 328 56, 352 60
+                   C 376 64, 398 76, 398 100
+                   L 398 254 Z"
+                stroke="url(#champagneGlow)"
+                stroke-width="0.9"
+                stroke-dasharray="4 3"
+                opacity="0.75"
+              />
+              <!-- Apex Kalash / Finial Gem -->
+              <circle cx="210" cy="6" r="4" fill="url(#champagneGlow)" />
+              <circle cx="14" cy="262" r="3" fill="url(#royalGoldGrad)" />
+              <circle cx="406" cy="262" r="3" fill="url(#royalGoldGrad)" />
+            </svg>
+
+            <div class="couple-names-box">
+              <h1 class="couple-name gold-foil-text">Rishabh</h1>
+              <span class="with-badge">With</span>
+              <h2 class="couple-name gold-foil-text">Khushi</h2>
+              <p class="bride-parents">(D/o Mrs. Mamta Sharma &amp; Mr. Dinesh Kumar)</p>
+            </div>
+          </div>
+
+          <!-- Subtle Golden Scroll-Down Indicator -->
+          <a href="#slide-2" class="scroll-indicator reveal-item" aria-label="Scroll down to Wedding Events">
+            <span class="scroll-indicator-text">Wedding Celebrations</span>
+            <svg class="scroll-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         SLIDE 2: WEDDING EVENTS & RECEPTION
+         ======================================================================== -->
+    <section id="slide-2" class="card-slide" aria-label="Wedding Events and Reception">
+      <!-- Subtle Background Mandala Watermark -->
+      <svg class="mandala-watermark" aria-hidden="true">
+        <use href="#mandalaWatermarkSymbol" />
+      </svg>
+
+      <div class="outer-gold-frame">
+        <div class="inner-gold-frame">
+          <!-- Four Royal Corner Paisley Ornaments -->
+          <svg class="corner-ornament corner-tl" aria-hidden="true"><use href="#cornerPaisleyMotif" /></svg>
+          <svg class="corner-ornament corner-tr" aria-hidden="true"><use href="#cornerPaisleyMotif" /></svg>
+          <svg class="corner-ornament corner-bl" aria-hidden="true"><use href="#cornerPaisleyMotif" /></svg>
+          <svg class="corner-ornament corner-br" aria-hidden="true"><use href="#cornerPaisleyMotif" /></svg>
+
+          <!-- Top Palace Crown Motif -->
+          <header class="slide2-header reveal-item">
+            <svg class="palace-crown-svg" viewBox="0 0 220 54" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <!-- Central Dome Finial -->
+              <path d="M 110 4 L 114 14 L 106 14 Z" fill="url(#champagneGlow)" />
+              <circle cx="110" cy="3" r="2.2" fill="url(#champagneGlow)" />
+              <!-- Royal Palace Dome & Cusped Arch -->
+              <path
+                d="M 20 46 C 48 46, 68 38, 84 26 C 94 18, 102 15, 110 14 C 118 15, 126 18, 136 26 C 152 38, 172 46, 200 46"
+                stroke="url(#royalGoldGrad)"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+              <path
+                d="M 44 46 C 68 44, 86 36, 110 22 C 134 36, 152 44, 176 46"
+                stroke="url(#champagneGlow)"
+                stroke-width="1.1"
+                stroke-dasharray="3 2"
+              />
+              <!-- Side Lotus Buds -->
+              <circle cx="18" cy="46" r="3" fill="url(#royalGoldGrad)" />
+              <circle cx="202" cy="46" r="3" fill="url(#royalGoldGrad)" />
+              <circle cx="110" cy="32" r="3.5" fill="url(#champagneGlow)" />
+            </svg>
+            <h2 class="events-section-label gold-foil-text">Auspicious Ceremonies</h2>
+          </header>
+
+          <!-- Ornamental Event Panels -->
+          <div class="events-container">
+            <!-- Event 1: Brahm Bhoj -->
+            <article class="event-panel reveal-item">
+              <p class="event-date">On Tuesday, 1st December, 2026</p>
+              <p class="event-title-row gold-foil-text">Brahm Bhoj ................................ 1:00 p.m.</p>
+              <p class="event-venue-label">at our residence</p>
+              <p class="event-venue-address">V.P.O. Talwara Mohalla, Nagar</p>
+            </article>
+
+            <!-- Ornamental Golden Floral Divider -->
+            <svg class="floral-divider reveal-item" aria-hidden="true">
+              <use href="#goldenFloralDivider" />
+            </svg>
+
+            <!-- Event 2: Reception -->
+            <article class="event-panel reveal-item">
+              <p class="event-date">On Friday, 4th December, 2026</p>
+              <p class="event-title-row gold-foil-text">Reception ................................ 8:00 p.m.</p>
+              <p class="event-venue-address">at: RS Heritage, Hajipur Talwara Depure</p>
+            </article>
+          </div>
+
+          <!-- Bottom Royal Monogram Medallion -->
+          <footer class="slide2-footer reveal-item">
+            <svg class="floral-divider" style="margin-bottom: 10px;" aria-hidden="true">
+              <use href="#goldenFloralDivider" />
+            </svg>
+            <div class="monogram-medallion" aria-label="Rishabh and Khushi Monogram">
+              R &amp; K
+            </div>
+          </footer>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    /**
+     * Royal Indian Wedding e-Card Interactive Enhancements
+     * 1. Ambient Floating Gold Foil Dust & Sparkles on Canvas
+     * 2. IntersectionObserver Smooth Entrance Reveal
+     */
+    (function () {
+      'use strict';
+
+      /* ----------------------------------------------------------------------
+         1. Ambient Floating Gold Dust Particle System
+         ---------------------------------------------------------------------- */
+      const canvas = document.getElementById('gold-dust-canvas');
+      if (canvas && canvas.getContext) {
+        const ctx = canvas.getContext('2d');
+        let width = 0;
+        let height = 0;
+        let particles = [];
+
+        const resizeCanvas = () => {
+          width = canvas.width = window.innerWidth;
+          height = canvas.height = window.innerHeight;
+        };
+
+        const createParticles = () => {
+          const count = Math.min(48, Math.max(22, Math.floor((width * height) / 28000)));
+          particles = [];
+          const palette = ['#D4AF37', '#F5D78E', '#FFF1BE', '#E5C158'];
+
+          for (let i = 0; i < count; i++) {
+            particles.push({
+              x: Math.random() * width,
+              y: Math.random() * height,
+              radius: Math.random() * 1.9 + 0.6,
+              speedY: -(Math.random() * 0.28 + 0.08),
+              speedX: (Math.random() - 0.5) * 0.22,
+              alpha: Math.random() * 0.65 + 0.15,
+              twinkleSpeed: Math.random() * 0.018 + 0.005,
+              twinklePhase: Math.random() * Math.PI * 2,
+              color: palette[Math.floor(Math.random() * palette.length)]
+            });
+          }
+        };
+
+        const renderParticles = () => {
+          ctx.clearRect(0, 0, width, height);
+
+          for (let i = 0; i < particles.length; i++) {
+            const p = particles[i];
+            p.x += p.speedX;
+            p.y += p.speedY;
+            p.twinklePhase += p.twinkleSpeed;
+
+            if (p.y < -10) {
+              p.y = height + 10;
+              p.x = Math.random() * width;
+            }
+            if (p.x < -10) p.x = width + 10;
+            if (p.x > width + 10) p.x = -10;
+
+            const currentAlpha = p.alpha * (0.55 + 0.45 * Math.sin(p.twinklePhase));
+
+            ctx.save();
+            ctx.globalAlpha = Math.max(0.05, Math.min(0.9, currentAlpha));
+            ctx.fillStyle = p.color;
+            ctx.shadowBlur = 6;
+            ctx.shadowColor = '#F5D78E';
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+
+          requestAnimationFrame(renderParticles);
+        };
+
+        resizeCanvas();
+        createParticles();
+        renderParticles();
+
+        window.addEventListener('resize', () => {
+          resizeCanvas();
+          createParticles();
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         2. Scroll-Reveal Animation via IntersectionObserver
+         ---------------------------------------------------------------------- */
+      const revealItems = document.querySelectorAll('.reveal-item');
+
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          {
+            threshold: 0.12,
+            rootMargin: '0px 0px -20px 0px'
+          }
+        );
+
+        revealItems.forEach((item, index) => {
+          item.style.transitionDelay = `${(index % 5) * 95}ms`;
+          observer.observe(item);
+        });
+      } else {
+        // Fallback for older browsers
+        revealItems.forEach((item) => item.classList.add('is-visible'));
+      }
+    })();
+  </script>
+</body>
+</html>
